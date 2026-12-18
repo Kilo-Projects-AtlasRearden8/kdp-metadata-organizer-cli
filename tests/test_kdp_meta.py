@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from kdp_meta.cli import main
 from kdp_meta.config import Config, default_app_dir, load_config, save_config
 from kdp_meta.models import Book, Series
 from kdp_meta.render import merge_metadata, render_text, submit_metadata
@@ -183,6 +184,78 @@ class SubmitMetadataTests(unittest.TestCase):
         result = submit_metadata("https://example.com/kdp", {"title": "B1"})
         self.assertFalse(result["ok"])
         self.assertEqual(result["status"], 400)
+
+
+class CLIIntegrationTests(unittest.TestCase):
+    """End-to-end tests exercising the `kdp-meta` CLI entry point."""
+
+    def setUp(self) -> None:
+        self.tmpdir = tempfile.mkdtemp()
+
+    def run_cli(self, *args: str) -> int:
+        return main(["--dir", self.tmpdir, *args])
+
+    def test_init_creates_config(self) -> None:
+        self.assertEqual(self.run_cli("init"), 0)
+        config = load_config(self.tmpdir)
+        self.assertTrue(config.dry_run)
+        self.assertIsNone(config.endpoint)
+
+    def test_series_and_book_crud(self) -> None:
+        self.run_cli("init")
+        self.assertEqual(
+            self.run_cli(
+                "series-add",
+                "The Massive AI Manual",
+                "--categories",
+                "Computers & Technology,Artificial Intelligence",
+                "--keywords",
+                "AI,beginners",
+                "--description",
+                "Plain-English AI guides",
+            ),
+            0,
+        )
+        self.assertEqual(
+            self.run_cli(
+                "book-add",
+                "The Massive AI Manual vol. 2",
+                "--series",
+                "The Massive AI Manual",
+                "--volume",
+                "2",
+            ),
+            0,
+        )
+        self.run_cli("book-list")
+
+    def test_render_requires_book(self) -> None:
+        self.run_cli("init")
+        self.assertNotEqual(self.run_cli("render"), 0)
+
+    def test_render_dry_run_by_default(self) -> None:
+        self.run_cli("init")
+        self.run_cli(
+            "series-add",
+            "S1",
+            "--categories",
+            "Cat A",
+            "--keywords",
+            "K1",
+        )
+        self.run_cli("book-add", "B1", "--series", "S1")
+        code = self.run_cli("render", "B1")
+        self.assertEqual(code, 0)
+
+    def test_config_endpoint(self) -> None:
+        self.run_cli("init")
+        self.assertEqual(
+            self.run_cli("config", "--endpoint", "https://example.com/kdp"),
+            0,
+        )
+        config = load_config(self.tmpdir)
+        self.assertEqual(config.endpoint, "https://example.com/kdp")
+        self.assertTrue(config.dry_run)
 
 
 if __name__ == "__main__":

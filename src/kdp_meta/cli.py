@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from typing import List, Optional
 
@@ -25,17 +26,11 @@ def _split_csv(value: Optional[str]) -> List[str]:
 def cmd_init(args: argparse.Namespace) -> int:
     app_dir = args.dir or default_app_dir()
     config = Config(data_dir=app_dir, dry_run=True)
-    os_makedirs(app_dir)
+    os.makedirs(app_dir, exist_ok=True)
     save_config(config)
     print(f"Initialized KDP metadata organizer at {app_dir}")
     print("Safe-by-default: dry-run is enabled. Use --execute to submit metadata.")
     return 0
-
-
-def os_makedirs(path: str) -> None:
-    import os
-
-    os.makedirs(path, exist_ok=True)
 
 
 def cmd_config(args: argparse.Namespace) -> int:

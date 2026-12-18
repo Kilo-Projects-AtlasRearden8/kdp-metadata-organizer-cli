@@ -1,6 +1,9 @@
+*.egg-info/
+*.pyc
+.env
+.env.*
+.kdp-meta/
 .venv/
 __pycache__/
-*.pyc
-*.egg-info/
-.env
-.kdp-meta/
+dist/*.tmp
+node_modules/
