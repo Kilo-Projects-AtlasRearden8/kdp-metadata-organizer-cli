@@ -1,0 +1,15 @@
+LICENSE
+README.md
+pyproject.toml
+src/kdp_meta/__init__.py
+src/kdp_meta/cli.py
+src/kdp_meta/config.py
+src/kdp_meta/models.py
+src/kdp_meta/render.py
+src/kdp_meta/store.py
+src/kdp_metadata_organizer.egg-info/PKG-INFO
+src/kdp_metadata_organizer.egg-info/SOURCES.txt
+src/kdp_metadata_organizer.egg-info/dependency_links.txt
+src/kdp_metadata_organizer.egg-info/entry_points.txt
+src/kdp_metadata_organizer.egg-info/top_level.txt
+tests/test_kdp_meta.py

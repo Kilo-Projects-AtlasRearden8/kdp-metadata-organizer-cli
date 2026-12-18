@@ -1,0 +1,6 @@
+Problem: KDP authors must manually enter series, categories, and keywords for every book and often re-enter the same values across a series, losing hours per book to repetitive copy/paste between spreadsheets and Amazon's KDP dashboard; one realistic example: Dylan Asdale writes The Massive AI Manual series and has to retype "Artificial Intelligence", "Beginner's Guide", and series metadata by hand for each new volume.
+Who: Self-published authors and indie publishers using Amazon KDP, especially series authors and small presses like Asdale Dynamics, LLC.
+Today: They keep metadata in spreadsheets or notes, copy/paste values into KDP one field at a time, and risk typos, inconsistent series names, and mismatched keywords across books in the same series.
+Alternatives: (1) KDP's own dashboard requires manual entry with no bulk organization or dry-run preview; (2) generic metadata spreadsheets organize data but cannot validate or simulate a KDP upload and have no safe-by-default dry-run mode.
+Why this wins: A local CLI that stores series/category/keyword templates, renders KDP-ready metadata, and runs in dry-run mode by default so nothing is ever submitted accidentally; configurable endpoints let it point at KDP or a mock endpoint for testing, and it is MIT-licensed and tested.
+VERDICT: BUILD

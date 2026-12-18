@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kdp-metadata-organizer"
+version = "0.1.0"
+description = "Local CLI for organizing KDP book metadata (series, categories, keywords) with safe-by-default dry-run mode."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["kdp", "amazon", "metadata", "books", "publishing", "cli"]
+
+[project.scripts]
+kdp-meta = "kdp_meta.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
